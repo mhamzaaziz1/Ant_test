@@ -1,0 +1,6 @@
+# ECC install-state (machine-specific paths) and runtime data written by hooks
+.claude/ecc/
+.claude/settings.local.json
+.claude/homunculus/
+.claude/sessions/
+node_modules/
