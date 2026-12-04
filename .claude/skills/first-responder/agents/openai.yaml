@@ -1,0 +1,4 @@
+interface:
+  display_name: "First Responder"
+  short_description: "Monitor an oncall Slack channel, reproduce incidents, and drive fix PRs"
+  default_prompt: "Use $first-responder to investigate new threads in the oncall channel (default #oncall), create or reuse a companion thread in the feed channel for each ticket, keep only one bridge message in the oncall thread, reproduce the issue as far as possible before editing, drive validated fix PRs per the active fix policy, and revisit open tickets proactively by monitoring both oncall parents and open companion-thread replies."

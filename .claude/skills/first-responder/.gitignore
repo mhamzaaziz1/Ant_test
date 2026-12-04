@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Team-specific setup lives here, untracked, so skill updates never conflict.
+CONFIG.md

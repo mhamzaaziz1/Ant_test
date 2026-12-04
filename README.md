@@ -11,6 +11,21 @@ This repo has the full [ECC](https://github.com/affaan-m/ECC) setup for Claude C
 | `.claude/hooks/`, `.claude/scripts/` | Hook runtime (enabled through `.claude/settings.json`) |
 | `.claude/mcp-configs/` | Reference MCP server configs (not active until you copy one into `.mcp.json`) |
 
+## Third-party skill packs
+
+These sit next to ECC in `.claude/skills/` (550 skills in total).
+
+**[Jakeschincariol](https://github.com/Jakeschincariol): 206 skills from 22 repos.** Instagram, LinkedIn, X and YouTube agents; trading (`trader-*`, `day-trader-*`); founder, seed, whale and closer sales packs; job hunting (`hunter-*`); app cloning (`replica-*`); PS2 porting (`console-*`); Pokémon cards (`card-*`); video production (`hyperframes-*`, `media-*`); arena, duel, promptmaster, master-skills; and the `claude-illegal-codes` and `unhinged-claude-skills` modes.
+- Renamed: the 11 `day-trader-skill` skills are now `day-trader-*` so they don't clash with `trader-skill`'s `trader-*`. References inside the pack were rewritten. `whale-skill/follow-up` is now `whale-follow-up` so it doesn't clash with closer's `follow-up`.
+- Influencer-Clone's skill installs as `transcribe`.
+- Skipped: `chatgpt-youtube-agent-skill` (ChatGPT duplicates of `youtube-agent-skill`), `muesli` (a macOS app), and two empty repos.
+
+**[blader](https://github.com/blader): 16 skills.** humanizer, napkin, taskmaster, schematic, theorist, arbitrage, baton, adversarial-execution, razor, cto-review, first-responder, cartographer, turborazor, clean-pr, turboreview, smoke-test.
+- Not skills, so not installed: MiraViewer, Project-Euler, ream, warp-autocontinue.
+- **taskmaster's Stop hook is not wired in.** It blocks every session from ending until the agent prints `TASKMASTER_DONE::<session_id>`, with no limit by default. Its `install.sh` writes to `~/.claude`. Run it yourself if you want that behaviour.
+
+Some packs ship Python or Node helper scripts that fetch public data (SEC EDGAR, Yahoo Finance, TCGdex and others). Trading and purchasing skills say they never place an order without your explicit yes.
+
 ## Hooks
 
 The hooks are on. On each session they can auto-format files, block or rewrite tool calls (for example the "Fact-Forcing Gate" before your first Bash command), save session notes, and send transcript-derived text to an external LLM. Hook commands find their files through `$CLAUDE_PROJECT_DIR`, so the repo works wherever it is cloned. Requires Node.js 18+ and Python 3.
